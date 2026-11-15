@@ -7,6 +7,8 @@ import { ProtectedRoute } from '@/features/auth/components/protected-route';
 import { DashboardPage } from '@/features/auth/pages/dashboard-page';
 import { LoginPage } from '@/features/auth/pages/login-page';
 import { ClientesListPage } from '@/features/clientes/pages/clientes-list-page';
+import { ProyectosListPage } from '@/features/proyectos/pages/proyectos-list-page';
+import { CotizacionesListPage } from '@/features/cotizaciones/pages/cotizaciones-list-page'; 
 
 export const router = createBrowserRouter([
   {
@@ -31,7 +33,7 @@ export const router = createBrowserRouter([
   },
   {
     element: (
-      <ProtectedRoute>
+      <ProtectedRoute allowedRoles={['administrador', 'supervisor', 'agente', 'cliente']}>
         <Outlet />
       </ProtectedRoute>
     ),
@@ -43,6 +45,14 @@ export const router = createBrowserRouter([
       {
         path: '/clientes',
         element: <ClientesListPage />,
+      },
+      {
+        path: '/proyectos',
+        element: <ProyectosListPage />,
+      },
+      {
+        path: '/cotizaciones',
+        element: <CotizacionesListPage />,
       },
     ],
   },
